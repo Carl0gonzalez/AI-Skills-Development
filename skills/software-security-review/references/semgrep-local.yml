@@ -1,0 +1,58 @@
+rules:
+  - id: software-java-dynamic-sql
+    languages: [java]
+    severity: WARNING
+    message: Review dynamic SQL for untrusted values and scope.
+    pattern-either:
+      - pattern: $DB.prepareStatement($A + $B, ...)
+      - pattern: $DB.executeQuery($A + $B, ...)
+      - pattern: $DB.executeUpdate($A + $B, ...)
+  - id: software-java-command
+    languages: [java]
+    severity: WARNING
+    message: Review external command and untrusted arguments.
+    pattern: Runtime.getRuntime().exec(...)
+  - id: software-python-dynamic-sql
+    languages: [python]
+    severity: WARNING
+    message: Review dynamic SQL; bind values instead of concatenating.
+    pattern-either:
+      - pattern: $DB.execute($A + $B, ...)
+      - pattern: $DB.execute(f"...", ...)
+  - id: software-python-unsafe-execution
+    languages: [python]
+    severity: WARNING
+    message: Review dynamic code execution or shell interpretation.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+      - pattern: subprocess.$FN(..., shell=True, ...)
+      - pattern: os.system(...)
+  - id: software-python-tls-disabled
+    languages: [python]
+    severity: WARNING
+    message: Review disabled TLS certificate verification.
+    pattern-either:
+      - pattern: requests.$METHOD(..., verify=False, ...)
+      - pattern: httpx.$METHOD(..., verify=False, ...)
+  - id: software-js-dynamic-sql
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Review dynamically concatenated SQL.
+    pattern-either:
+      - pattern: $DB.query($A + $B, ...)
+      - pattern: $DB.execute($A + $B, ...)
+  - id: software-js-dynamic-code
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Review dynamic code evaluation.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+  - id: software-js-tls-disabled
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Review disabled TLS certificate verification.
+    pattern-either:
+      - pattern: '{..., rejectUnauthorized: false, ...}'
+      - pattern: process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0"
