@@ -11,6 +11,7 @@ Pack agnóstico del stack: arquitectura, backend, frontend, calidad y seguridad.
 | [frontend-development](skills/frontend-development/SKILL.md) | Interfaz, accesibilidad y responsividad |
 | [software-quality-gate](skills/software-quality-gate/SKILL.md) | Regresión, pruebas unitarias, integración y E2E |
 | [software-security-review](skills/software-security-review/SKILL.md) | Revisión defensiva, permisos, secretos y controles locales |
+| [web-release-gate](skills/web-release-gate/SKILL.md) | Revisión final sólo antes de publicar una web; evidencia, bloqueos y veredicto |
 
 ## Instalación local
 
@@ -26,5 +27,7 @@ Abre un chat nuevo de Codex. Puedes invocar `$software-architecture` o la skill 
 Recomendados en el marketplace: Build Web Apps (desarrollo frontend) y Superpowers (metodología de diseño, TDD y revisión). Visualización web, Expo y Test Android Apps se activan cuando el proyecto lo requiere. Ver [comandos y alcance de los plugins](README.md#marketplace-complements).
 
 Reutiliza el flujo general y agentes existentes si están disponibles; no ejecutes el harness completo para cambios pequeños ni dupliques planificación. El [control de seguridad](skills/software-security-review/references/local-tools.md) usa herramientas locales y no modifica Jenkins, no configura monitorización remota ni publica hallazgos.
+
+**Publicación web:** utiliza `$web-release-gate` sólo si se planea publicar una web o se solicita su revisión final. No se activa durante el desarrollo ni autoriza el despliegue.
 
 Valida con `python3 -m unittest discover -s tests -v`. Las pruebas usan directorios temporales y datos sintéticos. Resultados de escaneo son candidatos, no una certificación de seguridad.

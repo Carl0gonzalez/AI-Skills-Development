@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Register the five skills locally. Dry run by default, never overwrite."""
+"""Register the six skills locally. Dry run by default, never overwrite."""
 import argparse
 import os
 from pathlib import Path
@@ -7,7 +7,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 NAMES = ("software-architecture", "backend-development", "frontend-development",
-         "software-quality-gate", "software-security-review")
+         "software-quality-gate", "software-security-review", "web-release-gate")
 
 def plan(home):
     home = Path(home).resolve(strict=True)

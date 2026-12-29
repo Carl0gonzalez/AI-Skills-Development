@@ -13,6 +13,7 @@ A technology-agnostic collection of AI agent skills for software architecture, b
 | [frontend-development](skills/frontend-development/SKILL.md) | User-facing implementation, accessibility and responsive UI |
 | [software-quality-gate](skills/software-quality-gate/SKILL.md) | Regressions, unit/integration/E2E tests and evidence |
 | [software-security-review](skills/software-security-review/SKILL.md) | Defensive review, local static checks, auth and data protection |
+| [web-release-gate](skills/web-release-gate/SKILL.md) | Final web publication readiness only; evidence, blockers, go/no-go |
 
 The skills work without the marketplace plugins. Reuse the existing project's commands and frameworks. If the work specifically concerns iDempiere, use [AI-Skills-Idempiere](https://github.com/Carl0gonzalez/AI-Skills-Idempiere) for platform-specific architecture, dictionary, OSGi and tests.
 
@@ -22,7 +23,7 @@ On your development computer, clone the repository and run from its root (Python
 
 ```bash
 python3 install.py          # preview only
-python3 install.py --apply  # link the five skills to ~/.agents/skills
+python3 install.py --apply  # link the six skills to ~/.agents/skills
 ```
 
 Open a new Codex chat. Use `$software-architecture`, for example. The installer rejects conflicting files and duplicate names in the legacy global location; it does not change AGENTS.md, plugin settings, model choices or other projects. Keep this checkout at its installed path; to remove only matching links use `python3 install.py --uninstall --apply`. If you already have coding principles, compare and merge the [optional AGENTS template](AGENTS.template.md) manually.
@@ -49,6 +50,8 @@ Alternatively select them in Codex's Plugins interface. Availability and plugin 
 Start with the existing project instructions and a direct agent for a small change. For complex work use the architecture skill and suitable planning methodology (not two competing plans), the relevant implementation skill, and then the quality/security gates. If `desarrollo-flujo`, `desarrollo-qa-frontend` or existing general development roles are present, reuse them instead of duplicating orchestration. Delegate only when it adds distinct value and is authorized. No automatic external actions, commits, deploys, production tests or monitors are triggered by these skills.
 
 See [local security tools](skills/software-security-review/references/local-tools.md); local scans use installed Gitleaks and Semgrep with focused rules. CodeQL/Codex Security are optional targeted reviews; use appropriate language support and license. No CI changes or result uploads.
+
+**Web publication:** invoke `$web-release-gate` only for an intended website/web app publication or final readiness audit. It does not run on routine development, and neither a GO result nor this skill authorizes deployment.
 
 ## Validation
 

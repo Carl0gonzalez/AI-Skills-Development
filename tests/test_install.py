@@ -18,12 +18,22 @@ class Installer(unittest.TestCase):
         self.assertFalse((self.home / ".agents").exists())
         installer.run(self.home, apply=True)
         entries = installer.plan(self.home)
-        self.assertEqual(len(entries), 5)
+        self.assertEqual(len(entries), 6)
         times = {dest: dest.lstat().st_mtime_ns for _,dest in entries}
         installer.run(self.home, apply=True)
         self.assertEqual(times, {dest: dest.lstat().st_mtime_ns for _,dest in entries})
         installer.run(self.home, apply=True, uninstall=True)
         self.assertTrue(all(not dest.is_symlink() for _,dest in entries))
+
+    def test_upgrade_preserves_previous_five_links(self):
+        base = self.home / ".agents/skills"
+        base.mkdir(parents=True)
+        for name in installer.NAMES[:-1]:
+            (base / name).symlink_to(installer.ROOT / "skills" / name, target_is_directory=True)
+        previous = {name: (base / name).lstat().st_mtime_ns for name in installer.NAMES[:-1]}
+        installer.run(self.home, apply=True)
+        self.assertTrue((base / "web-release-gate").is_symlink())
+        self.assertEqual(previous, {name: (base / name).lstat().st_mtime_ns for name in previous})
 
     def test_conflict_blocks_all_creations(self):
         collision = self.home / ".agents/skills" / installer.NAMES[2]
