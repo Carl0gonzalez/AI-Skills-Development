@@ -1,5 +1,7 @@
 # AI Skills for Software Development
 
+![AI Skills for Development: six technology-agnostic skills for architecture, development, quality and security](docs/assets/ai-skills-development-banner.png)
+
 [English](README.md) | [Español](README.es.md)
 
 A collection of six technology-agnostic AI agent skills for software architecture, backend and frontend development, automated testing, code review, and security. Choose the relevant layer based on the real project, not a fixed framework.

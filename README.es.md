@@ -1,5 +1,7 @@
 # Skills de IA para desarrollo de software
 
+![AI Skills for Development: seis skills agnósticas para arquitectura, desarrollo, calidad y seguridad](docs/assets/ai-skills-development-banner.png)
+
 [Español](README.es.md) | [English](README.md)
 
 Pack de seis skills agnósticas del stack: arquitectura, backend, frontend, calidad y seguridad. El framework real y las instrucciones del proyecto prevalecen. Las particularidades de iDempiere permanecen en [AI-Skills-Idempiere](https://github.com/Carl0gonzalez/AI-Skills-Idempiere).
