@@ -64,3 +64,7 @@ Reutiliza el flujo general y agentes existentes si están disponibles; no ejecut
 **Publicación web:** utiliza `$web-release-gate` sólo si se planea publicar una web o se solicita su revisión final. Los [26 controles](skills/web-release-gate/references/checklist.md) incluyen privacidad, SEO público, accesibilidad, responsividad, rendimiento, seguridad, recorridos críticos y recuperación. Distingue páginas públicas, privadas y mixtas; registra PASS, FAIL, PENDING o N/A con evidencia y usa el [formato de informe](skills/web-release-gate/references/report.md). Bloqueos impiden GO; ni la revisión ni el resultado autorizan un despliegue automático.
 
 Valida con `python3 -m unittest discover -s tests -v`. Las pruebas del instalador cubren vista previa, actualización de cinco a seis skills, repetición, conflictos y desinstalación; los escaneos usan directorios temporales y datos sintéticos. Gitleaks y Semgrep deben estar instalados para ejecutar sus pruebas; omitirlas no equivale a aprobarlas. Resultados de escaneo son candidatos, no una certificación de seguridad.
+
+## Licencia
+
+Este proyecto se distribuye bajo la [licencia MIT](LICENSE). Las atribuciones originales y los avisos de terceros se conservan en [NOTICE.md](NOTICE.md). Las herramientas externas y los plugins del marketplace mantienen sus propias licencias.

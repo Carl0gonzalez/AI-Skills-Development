@@ -75,3 +75,7 @@ python3 -m unittest discover -s tests -v
 ```
 
 Installer tests cover preview, upgrade from five to six, repeat installation, conflicts and uninstall; scanner tests use temporary repositories and synthetic data. Install Gitleaks and Semgrep for scanner tests; missing tools are reported as skipped/incomplete, not passing. Skill format validation and fixture tests do not establish comprehensive security or runtime compatibility with every framework.
+
+## License
+
+This project is distributed under the [MIT License](LICENSE). Original attribution and third-party notices are preserved in [NOTICE.md](NOTICE.md). External tools and marketplace plugins retain their respective licenses.
