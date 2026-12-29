@@ -2,7 +2,7 @@
 
 [English](README.md) | [Español](README.es.md)
 
-A technology-agnostic collection of AI agent skills for software architecture, backend and frontend development, automated testing, code review, and security. Choose the relevant layer based on the real project, not a fixed framework.
+A collection of six technology-agnostic AI agent skills for software architecture, backend and frontend development, automated testing, code review, and security. Choose the relevant layer based on the real project, not a fixed framework.
 
 ## Skills
 
@@ -26,7 +26,7 @@ python3 install.py          # preview only
 python3 install.py --apply  # link the six skills to ~/.agents/skills
 ```
 
-Open a new Codex chat. Use `$software-architecture`, for example. The installer rejects conflicting files and duplicate names in the legacy global location; it does not change AGENTS.md, plugin settings, model choices or other projects. Keep this checkout at its installed path; to remove only matching links use `python3 install.py --uninstall --apply`. If you already have coding principles, compare and merge the [optional AGENTS template](AGENTS.template.md) manually.
+For updates, pull the repository and rerun the same preview/apply commands; existing matching links are retained. Open a new Codex chat. Use `$software-architecture`, for example. The installer rejects conflicting files and duplicate names in the legacy global location; it does not change AGENTS.md, plugin settings, model choices or other projects. Keep this checkout at its installed path; to remove only matching links use `python3 install.py --uninstall --apply`. If you already have coding principles, compare and merge the [optional AGENTS template](AGENTS.template.md) manually.
 
 ## Marketplace complements
 
@@ -41,9 +41,22 @@ From the Codex CLI on your local computer, install only the plugins needed:
 ```bash
 codex plugin add build-web-apps@openai-curated
 codex plugin add superpowers@openai-curated
+# Optional when building data-rich web applications:
+codex plugin add build-web-data-visualization@openai-curated
 codex plugin list
 ```
 Alternatively select them in Codex's Plugins interface. Availability and plugin versions depend on the configured marketplace/client.
+
+## Choose a workflow
+
+| Task | Suggested skills |
+|---|---|
+| Service or API | `backend-development`, `software-quality-gate`; architecture/security for meaningful contract or trust-boundary changes |
+| Web UI | `frontend-development` and quality checks; Build Web Apps or existing browser QA when available |
+| Mobile, tooling or automation | Applicable implementation and quality skills; optional Expo/Android tools for mobile |
+| Sensitive code or data | `software-security-review` and regression evidence; no CI or publication |
+| Intended web publication | `web-release-gate` only at the final readiness stage, not ordinary web development |
+| iDempiere platform work | [AI-Skills-Idempiere](https://github.com/Carl0gonzalez/AI-Skills-Idempiere) version-specific skills; optional general skills only for a distinct external component or publication review |
 
 ## Use proportionately
 
@@ -51,7 +64,7 @@ Start with the existing project instructions and a direct agent for a small chan
 
 See [local security tools](skills/software-security-review/references/local-tools.md); local scans use installed Gitleaks and Semgrep with focused rules. CodeQL/Codex Security are optional targeted reviews; use appropriate language support and license. No CI changes or result uploads.
 
-**Web publication:** invoke `$web-release-gate` only for an intended website/web app publication or final readiness audit. It does not run on routine development, and neither a GO result nor this skill authorizes deployment.
+**Web publication:** invoke `$web-release-gate` only for an intended website/web app publication or final readiness audit. Its [26 checks](skills/web-release-gate/references/checklist.md) cover public-site SEO and privacy, accessibility, responsiveness, performance, security, critical workflows and release recovery. Classify public/private/mixed routes and record PASS, FAIL, PENDING or N/A with evidence; release blockers prevent GO. Use the [report format](skills/web-release-gate/references/report.md). Ordinary development does not use this gate, and neither GO nor the skill authorizes deployment.
 
 ## Validation
 
@@ -59,4 +72,4 @@ See [local security tools](skills/software-security-review/references/local-tool
 python3 -m unittest discover -s tests -v
 ```
 
-Installer and scanner tests use temporary repositories and synthetic data. Install Gitleaks and Semgrep for scanner tests; missing tools are reported as skipped/incomplete, not passing. Skill format validation and fixture tests do not establish comprehensive security or runtime compatibility with every framework.
+Installer tests cover preview, upgrade from five to six, repeat installation, conflicts and uninstall; scanner tests use temporary repositories and synthetic data. Install Gitleaks and Semgrep for scanner tests; missing tools are reported as skipped/incomplete, not passing. Skill format validation and fixture tests do not establish comprehensive security or runtime compatibility with every framework.
