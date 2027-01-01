@@ -1,10 +1,10 @@
 # AI Skills for Software Development
 
-![AI Skills for Development: six technology-agnostic skills for architecture, development, quality and security](docs/assets/ai-skills-development-banner.png)
+![AI Skills for Development: seven technology-agnostic skills for architecture, implementation, interface design, quality and security](docs/assets/ai-skills-development-banner.svg)
 
 [English](README.md) | [Español](README.es.md)
 
-A collection of six technology-agnostic AI agent skills for software architecture, backend and frontend development, automated testing, code review, and security. Choose the relevant layer based on the real project, not a fixed framework.
+A collection of seven technology-agnostic AI agent skills for software architecture, backend and frontend development, UI design systems, automated testing, code review, and security. Choose the relevant layer based on the real project, not a fixed framework.
 
 ## Skills
 
@@ -12,7 +12,8 @@ A collection of six technology-agnostic AI agent skills for software architectur
 |---|---|
 | [software-architecture](skills/software-architecture/SKILL.md) | Material design decisions, boundaries, contracts and data ownership |
 | [backend-development](skills/backend-development/SKILL.md) | APIs, services, jobs, integrations and persistence |
-| [frontend-development](skills/frontend-development/SKILL.md) | User-facing implementation, accessibility and responsive UI |
+| [frontend-development](skills/frontend-development/SKILL.md) | User-facing implementation, accessibility, responsive UI and interaction feedback |
+| [ui-design-system](skills/ui-design-system/SKILL.md) | Establish or evolve design tokens, identity, adaptive patterns and shared visual contracts |
 | [software-quality-gate](skills/software-quality-gate/SKILL.md) | Regressions, unit/integration/E2E tests and evidence |
 | [software-security-review](skills/software-security-review/SKILL.md) | Defensive review, local static checks, auth and data protection |
 | [web-release-gate](skills/web-release-gate/SKILL.md) | Final web publication readiness only; evidence, blockers, go/no-go |
@@ -25,7 +26,7 @@ On your development computer, clone the repository and run from its root (Python
 
 ```bash
 python3 install.py          # preview only
-python3 install.py --apply  # link the six skills to ~/.agents/skills
+python3 install.py --apply  # link the seven skills to ~/.agents/skills
 ```
 
 For updates, pull the repository and rerun the same preview/apply commands; existing matching links are retained. Open a new Codex chat. Use `$software-architecture`, for example. The installer rejects conflicting files and duplicate names in the legacy global location; it does not change AGENTS.md, plugin settings, model choices or other projects. Keep this checkout at its installed path; to remove only matching links use `python3 install.py --uninstall --apply`. If you already have coding principles, compare and merge the [optional AGENTS template](AGENTS.template.md) manually.
@@ -55,6 +56,7 @@ Alternatively select them in Codex's Plugins interface. Availability and plugin 
 |---|---|
 | Service or API | `backend-development`, `software-quality-gate`; architecture/security for meaningful contract or trust-boundary changes |
 | Web UI | `frontend-development` and quality checks; Build Web Apps or existing browser QA when available |
+| New or substantial shared UI design | `ui-design-system`, implementation and quality skills; preserve existing design contract |
 | Mobile, tooling or automation | Applicable implementation and quality skills; optional Expo/Android tools for mobile |
 | Sensitive code or data | `software-security-review` and regression evidence; no CI or publication |
 | Intended web publication | `web-release-gate` only at the final readiness stage, not ordinary web development |
@@ -66,6 +68,8 @@ Start with the existing project instructions and a direct agent for a small chan
 
 See [local security tools](skills/software-security-review/references/local-tools.md); local scans use installed Gitleaks and Semgrep with focused rules. CodeQL/Codex Security are optional targeted reviews; use appropriate language support and license. No CI changes or result uploads.
 
+**UI design:** use `$ui-design-system` when establishing or materially changing shared visual rules, not for routine UI fixes. Reuse project design documentation or adapt the [DESIGN.md template](skills/ui-design-system/references/DESIGN.template.md); select relevant [official design references](skills/ui-design-system/references/design-systems.md). The [interaction catalog](skills/frontend-development/references/interaction-patterns.md) covers optional animation and UI tools without requiring React or installing dependencies. Check real layouts, accessibility and performance, not only screenshots. External code/assets are not bundled.
+
 **Web publication:** invoke `$web-release-gate` only for an intended website/web app publication or final readiness audit. Its [26 checks](skills/web-release-gate/references/checklist.md) cover public-site SEO and privacy, accessibility, responsiveness, performance, security, critical workflows and release recovery. Classify public/private/mixed routes and record PASS, FAIL, PENDING or N/A with evidence; release blockers prevent GO. Use the [report format](skills/web-release-gate/references/report.md). Ordinary development does not use this gate, and neither GO nor the skill authorizes deployment.
 
 ## Validation
@@ -74,7 +78,7 @@ See [local security tools](skills/software-security-review/references/local-tool
 python3 -m unittest discover -s tests -v
 ```
 
-Installer tests cover preview, upgrade from five to six, repeat installation, conflicts and uninstall; scanner tests use temporary repositories and synthetic data. Install Gitleaks and Semgrep for scanner tests; missing tools are reported as skipped/incomplete, not passing. Skill format validation and fixture tests do not establish comprehensive security or runtime compatibility with every framework.
+Installer tests cover preview, upgrade from five or six to seven, repeat installation, conflicts and uninstall; scanner tests use temporary repositories and synthetic data. Install Gitleaks and Semgrep for scanner tests; missing tools are reported as skipped/incomplete, not passing. Skill format validation and fixture tests do not establish comprehensive security or runtime compatibility with every framework.
 
 ## License
 

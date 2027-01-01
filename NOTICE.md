@@ -26,3 +26,5 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ```
+
+Design-system and interaction guidance is authored for this pack, inspired by public discussions and linked to official documentation in the [design references](skills/ui-design-system/references/design-systems.md) and [interaction catalog](skills/frontend-development/references/interaction-patterns.md). No third-party component source, proprietary design assets or external agent skills are bundled; the original resources remain subject to their own licenses and terms.

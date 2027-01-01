@@ -18,22 +18,48 @@ class Installer(unittest.TestCase):
         self.assertFalse((self.home / ".agents").exists())
         installer.run(self.home, apply=True)
         entries = installer.plan(self.home)
-        self.assertEqual(len(entries), 6)
+        self.assertEqual(len(entries), 7)
         times = {dest: dest.lstat().st_mtime_ns for _,dest in entries}
         installer.run(self.home, apply=True)
         self.assertEqual(times, {dest: dest.lstat().st_mtime_ns for _,dest in entries})
         installer.run(self.home, apply=True, uninstall=True)
         self.assertTrue(all(not dest.is_symlink() for _,dest in entries))
 
-    def test_upgrade_preserves_previous_five_links(self):
+    def test_upgrade_preserves_previous_five_or_six_links(self):
+        old = ("software-architecture", "backend-development", "frontend-development",
+               "software-quality-gate", "software-security-review")
+        for prior in (old, old + ("web-release-gate",)):
+            with self.subTest(prior=prior), tempfile.TemporaryDirectory() as temp:
+                home = Path(temp)
+                base = home / ".agents/skills"
+                base.mkdir(parents=True)
+                for name in prior:
+                    (base / name).symlink_to(installer.ROOT / "skills" / name, target_is_directory=True)
+                previous = {name: (base / name).lstat().st_mtime_ns for name in prior}
+                installer.run(home, apply=True)
+                self.assertEqual(set(installer.NAMES), {p.name for p in base.iterdir()})
+                self.assertEqual((base / "ui-design-system").resolve(),
+                                 (installer.ROOT / "skills/ui-design-system").resolve())
+                self.assertEqual(previous, {name: (base / name).lstat().st_mtime_ns for name in prior})
+
+    def test_new_skill_conflict_preserves_existing_links_and_blocks_upgrade(self):
         base = self.home / ".agents/skills"
         base.mkdir(parents=True)
         for name in installer.NAMES[:-1]:
             (base / name).symlink_to(installer.ROOT / "skills" / name, target_is_directory=True)
-        previous = {name: (base / name).lstat().st_mtime_ns for name in installer.NAMES[:-1]}
-        installer.run(self.home, apply=True)
-        self.assertTrue((base / "web-release-gate").is_symlink())
-        self.assertEqual(previous, {name: (base / name).lstat().st_mtime_ns for name in previous})
+        before = {name: (base / name).lstat().st_mtime_ns for name in installer.NAMES[:-1]}
+        collision = base / "ui-design-system"
+        collision.mkdir()
+        (collision / "SKILL.md").write_text("personal")
+        with self.assertRaises(ValueError):
+            installer.run(self.home, apply=True)
+        self.assertEqual((collision / "SKILL.md").read_text(), "personal")
+        self.assertEqual(before, {name: (base / name).lstat().st_mtime_ns for name in installer.NAMES[:-1]})
+
+    def test_installer_inventory_matches_skill_directories(self):
+        available = {p.parent.name for p in (installer.ROOT / "skills").glob("*/SKILL.md")}
+        self.assertEqual(set(installer.NAMES), available)
+        self.assertEqual(len(installer.NAMES), len(set(installer.NAMES)))
 
     def test_conflict_blocks_all_creations(self):
         collision = self.home / ".agents/skills" / installer.NAMES[2]

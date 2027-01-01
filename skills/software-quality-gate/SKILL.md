@@ -13,6 +13,8 @@ Use the project's existing tools and fixtures. Prefer a focused regression plus 
 - persistence: real isolated database, constraints, transaction rollback, repeated execution;
 - UI: browser flow, empty/error/loading states and relevant viewports; automation where supported.
 
+For substantial UI changes compare representative before/after renderings against the established design system or `DESIGN.md` if present. Test relevant desktop/mobile sizes, supported themes, zoom/reflow, keyboard and touch; for animation verify reduced-motion fallback and non-drag alternatives as applicable. Measure performance where motion, assets or rendering cost materially changes; screenshots do not substitute for functional or accessibility checks.
+
 Use Superpowers test-driven-development, systematic-debugging or verification-before-completion selectively when available; don't duplicate an existing workflow or force a subagent for a routine fix. Prefer direct investigation for a small reversible change. For critical changes involve independent review only when authorized.
 
 Run the relevant checks with the exact command/version and capture status: PASS, FAIL, NOT RUN or INCONCLUSIVE. A successful build/lint is not a passing integration test. Investigate failures; distinguish new defects from pre-existing failures by comparing the baseline when possible. Never test against production or use credentials/records not authorized for the task. Avoid changing the test solely to make it pass.
