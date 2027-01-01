@@ -9,7 +9,7 @@ Identify the framework, component library, routing, theme tokens, API contracts 
 
 Implement the primary user flow plus meaningful loading, empty, error, disabled and successful states. Keep keyboard navigation, labels, contrast, focus, responsive text and touch targets usable. Preserve supported theme variants, localization and accessibility; avoid redesigning unrelated screens. Don't duplicate business rules: client validation improves UX, server authorization remains authoritative.
 
-Read and follow the project's design contract and existing tokens. For a new/shared design system or substantial redesign, use `ui-design-system`; do not impose a new visual system on routine edits. For interactive motion or optional UI libraries consult [interaction patterns](references/interaction-patterns.md) and reuse existing components first.
+Read and follow the project's design contract and existing tokens. For a new/shared design system or substantial redesign, use `ui-design-system`; do not impose a new visual system on routine edits. For interactive motion consult [interaction patterns](references/interaction-patterns.md). Reuse native capabilities and existing components; research an external dependency only for a concrete unmet need, and review its security, license and compatibility before proposing adoption.
 
 For React/Next.js and new web surfaces use Build Web Apps skills when installed and relevant; use their frontend testing guidance only where it complements existing project tests. For a supplied Figma design, use the available design-to-code workflow and the actual repo's components. For native/mobile UI, use the applicable platform skills; do not force browser-specific patterns.
 
