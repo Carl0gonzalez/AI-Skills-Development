@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 class Documentation(unittest.TestCase):
     def test_relative_markdown_links_resolve(self):
         files = [ROOT / "README.md", ROOT / "README.es.md", ROOT / "NOTICE.md",
-                 ROOT / "AGENTS.template.md", *ROOT.glob("skills/**/*.md")]
+                 ROOT / "AGENTS.template.md", *ROOT.glob("skills/**/*.md"),
+                 *ROOT.glob("docs/*.md")]
         for doc in files:
             body = re.sub(r"```.*?```", "", doc.read_text(encoding="utf-8"), flags=re.S)
             for link in re.findall(r"\[[^\]\n]+\]\(([^)\s]+)\)", body):
